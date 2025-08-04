@@ -1,0 +1,56 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4"style="color:brown;">PRODUCT DETAILS</h2>
+    <div class="d-flex justify-content-end gap-2 mt-4">
+    <a href="{% url 'signin' %}" class="btn btn-dark mx-2">LOGOUT</a>
+    <a href="{% url 'addpro' %}" class="btn btn-success mx-2">ADD PRODUCT</a>
+    
+    </div>
+    <br>
+
+  <table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th>NO.</th>
+        <th>Image</th>
+        <th>Product Name</th>
+        <!-- <th>category</th> -->
+        <th>Price</th>
+        <th colspan="2" class="text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for x in product %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {% if x.image %}
+              <img src="{{ x.image.url }}" alt="{{ x.name }}" width="80" height="80">
+            {% else %}
+              <img src="https://via.placeholder.com/80" alt="No image" width="80" height="80">
+            {% endif %}
+          </td>
+          <td>{{ x.name }}</td>
+          <!-- <td>{{ x.category }}</td> -->
+          <td>${{ x.price }}</td>
+          <td class="text-center">
+            <a href="{% url 'updatepro' x.id %}" class="btn btn-warning btn-sm">Update</a>
+          </td>
+          <td class="text-center">
+            <a href="{% url 'delete' x.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6" class="text-center">No products available.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+
+</div>
+{% endblock %}

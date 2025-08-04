@@ -1,0 +1,80 @@
+{% load static %}
+
+{% block content %}
+<style>
+    .payment-success-container {
+        background: url("{% static './img/Download-free-Floor-Photos (1).jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    
+    .payment-success-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1;
+    }
+    
+    .payment-success-card {
+        position: relative;
+        z-index: 2;
+        background: rgba(48, 45, 45, 0.4);
+        border-radius: 15px;
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+    
+    .payment-success-icon {
+        font-size: 80px;
+        color:rgba(77, 158, 96, 0.95);
+        margin-bottom: 20px;
+    }
+    
+    .btn-continue {
+        background:rgba(69, 127, 83, 0.87);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .btn-continue:hover {
+        background:rgb(44, 48, 45);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="payment-success-container">
+    <div class="payment-success-card">
+        <div class="payment-success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="mb-3" style="color: white;">Order Successful!</h2>
+        <p class="lead mb-4">Thank you for your purchase. Your order has been confirmed.</p>
+
+        
+        <a href="{% url 'product' %}" class="btn btn-continue">
+            <i class="fas fa-home mr-2"></i> Continue Shopping
+        </a>
+    </div>
+</div>
+
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<script>
+
+{% endblock %}

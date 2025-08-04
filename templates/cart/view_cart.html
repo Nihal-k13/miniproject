@@ -1,0 +1,126 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+        {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div class="row">
+        <!-- Left Side: Cart Table -->
+        <div class="col-md-8">
+            <h2 class="mb-4 text-uppercase text-center">My Cart</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-thumbnail" style="max-width: 100px;">
+                            </td>
+                            <td>{{ item.product.name }}</td>
+                            <td>
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <a class="minus-cart btn btn-outline-secondary btn-sm" pid="{{ item.product.id }}">
+                                        <i class="fas fa-minus"></i>
+                                    </a>
+                                    <span class="mx-2 fw-bold" id="quantity-{{ item.product.id }}">{{ item.quantity }}</span>
+                                    <a class="plus-cart btn btn-outline-secondary btn-sm" pid="{{ item.product.id }}">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                            </td>
+                            <td id="amount-{{ item.product.id }}">₹{{ item.subtotal }}</td>
+                            <td>
+                                <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-danger">Remove</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-muted">Your cart is empty.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+                <h4>Total: <span class="text" id="cart-total">₹{{ total }}</span></h4>
+            </div>
+        </div>
+
+        <!-- Right Side: Order Details -->
+        {% if cart_items %}
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header text-uppercase text-center fw-bold" style="color:brown;">
+                    Order Details
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Product Price:</strong> <span id="cart-total-amount">{{ total }}</span></p>
+                    <p class="card-text"><strong>Shipping:</strong> 89</p>
+                    <hr>
+                    <h5><strong>Grand Total:</strong> <span id="grand-total">{{ total|add:89 }}</span></h5><br>
+                </div>
+                <button class="btn btn-dark " onclick="window.location.href='{% url 'checkout' %}'">PLACE ORDER</button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $('.plus-cart').click(function() {
+        var id = $(this).attr("pid").toString();
+        var quantityElement = document.getElementById("quantity-" + id);
+        var amountElement = document.getElementById("amount-" + id);
+
+        $.ajax({
+            type: "GET",
+            url: "{% url 'plus_cart' %}",
+            data: {
+                prod_id: id
+            },
+            success: function(data) {
+                quantityElement.innerText = data.quantity;
+                amountElement.innerText = "₹" + data.amount;
+                document.getElementById("cart-total").innerText = "₹" + (data.totalamount - 89);
+                document.getElementById("cart-total-amount").innerText = data.totalamount - 89;
+                document.getElementById("grand-total").innerText = "₹" + data.totalamount;
+            }
+        });
+    });
+</script>
+<script>
+    $('.minus-cart').click(function() {
+        var id = $(this).attr("pid").toString();
+        var quantityElement = document.getElementById("quantity-" + id);
+        var amountElement = document.getElementById("amount-" + id);
+
+        $.ajax({
+            type: "GET",
+            url: "{% url 'minus_cart' %}",
+            data: {
+                prod_id: id
+            },
+            success: function(data) {
+                quantityElement.innerText = data.quantity;
+                amountElement.innerText = "₹" + data.amount;
+                document.getElementById("cart-total").innerText = "₹" + (data.totalamount - 89);
+                document.getElementById("cart-total-amount").innerText = data.totalamount - 89;
+                document.getElementById("grand-total").innerText = "₹" + data.totalamount;
+            }
+        });
+    });
+</script>
+
+{% endblock %}

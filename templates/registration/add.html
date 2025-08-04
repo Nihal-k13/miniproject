@@ -1,0 +1,52 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100 bg-light">
+    <div class="bg-white p-4 rounded shadow w-100" style="max-width: 450px;">
+        <h3 class="text-dark text-center mb-4">Add Member</h3>
+
+        <form method="POST" action="{% url 'addrec' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Email address" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="text" id="password" name="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">Submit</button>
+        </form>
+
+        {% if ad %}
+            <div class="mt-4">
+                <h5 class="text-center">Added Members</h5>
+                <ul class="list-group">
+                    {% for x in ad %}
+                        <li class="list-group-item">
+                            <strong>{{ x.username }}</strong> — {{ x.email }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info text-center mt-3">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

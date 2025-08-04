@@ -1,0 +1,34 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h3 class="text-center text-success mb-4">Your Saved Addresses</h3>
+
+    {% if addresses %}
+        <div class="row">
+            {% for customer in addresses %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ customer.name }}</h5>
+                            <p class="card-text">
+                                <strong>Location:</strong> {{ customer.location }}<br>
+                                <strong>City:</strong> {{ customer.city }}<br>
+                                <strong>Mobile:</strong> {{ customer.mobile }}<br>
+                                <strong>Pincode:</strong> {{ customer.pincode }}<br>
+                                <strong>State:</strong> {{ customer.state }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                            <a href="{% url 'update_address' customer.id %}" class="btn btn-sm btn-outline-warning">Edit</a>
+                            <a href="{% url 'delete_address' customer.id %}" class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Are you sure you want to delete this address?');">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted">No addresses found. <a href="{% url 'profile' %}">Add one here.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

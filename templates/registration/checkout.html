@@ -1,0 +1,133 @@
+{% extends 'registration/base.html' %}
+{% block title %}Checkout{% endblock title %}
+{% block content %}
+<div class="container">
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row mt-5">
+        <!-- Order Summary -->
+        <div class="col-sm-6">
+            <h4>Order Summary</h4>
+            <hr>
+            {% for item in cart_item %}
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h5>Product: {{ item.name }}</h5>
+                    <p class="fw-bold">Price: ₹{{ item.price }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            <p class="fw-bold">₹{{ total }} + ₹89 = ₹{{ total|add:89 }}</p>
+        </div>
+
+        <!-- Shipping Address & Payment -->
+        <div class="col-sm-4 offset-sm-1">
+            <h4>Select Shipping Address</h4>
+            <hr>
+            <form method="post" action="{% url 'done' %}" id="myform">
+                {% csrf_token %}
+                {% for ad in add %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>{{ ad.name }}</h5>
+                        <p>Mobile: {{ ad.mobile }}</p>
+                        <p>{{ ad.locality }} {{ ad.state }} - {{ ad.pincode }}</p>
+                    </div>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="custid" id="custadd{{ forloop.counter }}" value="{{ ad.id }}">
+                    <label class="form-check-label fw-bold" for="custadd{{ forloop.counter }}">
+                        Address {{ forloop.counter }}
+                    </label>
+                </div>
+                {% endfor %}
+
+                <div class="form-group mb-3">
+                    <label for="totamount" class="form-label">Total Amount</label>
+                    <input type="number" class="form-control" name="totamount" value="{{ totalamount }}" readonly>
+                </div><br>
+
+                <!-- Payment Options -->
+                <div class="form-check mb-3">
+                    <h5>PAYMENT</h5>
+                    <hr>
+                    <input class="form-check-input" type="radio" name="payment_method" id="cod" value="cod">
+                    <label class="form-check-label fw-bold" for="cod">
+                        Cash on Delivery
+                    </label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="payment_method" id="online" value="online">
+                    <label class="form-check-label fw-bold" for="online">
+                        Online Payment
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-warning mt-3 fw-bold" id="proceedButton">Continue</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Stripe JS -->
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    const stripe = Stripe("{{ stripe_public_key }}");
+
+    document.getElementById("proceedButton").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const selectedPayment = document.querySelector('input[name="payment_method"]:checked');
+        const selectedAddress = document.querySelector('input[name="custid"]:checked');
+
+        if (!selectedPayment) {
+            alert("Please select a payment method.");
+            return;
+        }
+
+        if (!selectedAddress) {
+            alert("Please select a shipping address.");
+            return;
+        }
+
+        if (selectedPayment.value === "cod") {
+            document.getElementById("myform").submit();
+        } else if (selectedPayment.value === "online") {
+            fetch("{% url 'create_checkout_session' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token }}",
+                },
+                body: JSON.stringify({
+                    custid: selectedAddress.value
+                })
+            })
+            .then(response => response.json())
+            .then(session => {
+                return stripe.redirectToCheckout({ sessionId: session.id });
+            })
+            .then(result => {
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        }
+    });
+</script>
+{% endblock %}

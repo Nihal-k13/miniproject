@@ -1,0 +1,86 @@
+{% comment %} {% extends 'registration/base.html' %} {% endcomment %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sign In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h3 {
+            color:rgb(47, 46, 45);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1em;
+            color: #d9534f;
+        }
+
+        .message.success {
+            color: #5bc0de;
+        }
+
+        .message.error {
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="form-container">
+            <h3>SIGN IN</h3>
+
+            <form action="{% url 'signin' %}" method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password1" class="form-label">Password</label>
+                    <input type="password" id="password1" name="pass1" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100">SIGN IN</button>
+                <h8>are you a new user?</h8>
+                
+                <a href="{% url 'signup' %}">signup</a><br>
+                <h8>Forgot password?</h8>
+                <a href="{% url 'reset' %}">reset</a><br>
+                {% comment %} <h8>Request to </h8> {% endcomment %}
+                {% comment %} <a href="{% url 'request' %}">unblock</a> {% endcomment %}
+                
+            </form>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

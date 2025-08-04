@@ -1,0 +1,49 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+
+{% block title %}Members List{% endblock %}
+
+{% block content %}
+
+
+    <div class="container py-5">
+      <h2 class="text-center mb-4">Members</h2>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+          <thead class="thead-dark">
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th colspan="2">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for x in mem %}
+            <tr>
+              <td>{{ x.id }}</td>
+              <td>{{ x.username }}</td>
+              <td>{{ x.email }}</td>
+              <td>
+                <a href="update/{{ x.id }}" class="btn btn-warning btn-sm">Update</a>
+              </td>
+              <td>
+                <a href="delete/{{ x.id }}" class="btn btn-danger btn-sm">Delete</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-center gap-2 mt-4">
+        <a href="{% url 'add' %}" class="btn btn-secondary m-2">Add Member</a>
+        
+        <a href="{% url 'list' %}" class="btn btn-info m-2">Product Details</a>
+        <a href="{% url 'detail' %}" class="btn btn-primary m-2">Order detail</a>
+        <a href="{% url 'logout' %}" class="btn btn-primary m-2">Logout</a>
+      </div>
+    </div>
+
+{% endblock %}

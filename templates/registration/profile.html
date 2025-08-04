@@ -1,0 +1,89 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-color: rgba(255, 255, 255, 0.73);
+    }
+
+    .form-container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    h3 {
+        color: rgb(39, 109, 142);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .message {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 1em;
+    }
+
+    .message.success {
+        color: #5bc0de;
+    }
+
+    .message.error {
+        color: #d9534f;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="form-container">
+        <h3>PROFILE</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="name" class="form-label">NAME</label>
+                <input type="text" id="name" name="name" class="form-control" value="{{ customer.name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">LOCATION</label>
+                <input type="text" id="location" name="location" class="form-control" value="{{ customer.location }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="city" class="form-label">CITY</label>
+                <input type="text" id="city" name="city" class="form-control" value="{{ customer.city }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="mobile" class="form-label">MOBILE</label>
+                <input type="tel" id="mobile" name="mobile" class="form-control" value="{{ customer.mobile }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="pincode" class="form-label">PINCODE</label>
+                <input type="number" id="pincode" name="pincode" class="form-control" value="{{ customer.pincode }}" required>
+            </div> 
+
+            <div class="mb-3">
+                <label for="state" class="form-label">STATE</label>
+                <input type="text" id="state" name="state" class="form-control" value="{{ customer.state }}" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mb-3">Submit</button>
+            <a href="{% url 'address' %}" class="btn btn-primary w-100">Address</a>
+        </form>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %} 
+    </div>
+</div>
+{% endblock %}

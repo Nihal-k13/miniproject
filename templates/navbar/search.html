@@ -1,0 +1,51 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Search form -->
+    <form method="get" action="{% url 'search' %}" class="mb-4 d-flex">
+        <input type="text" name="q" placeholder="Search products..." value="{{ query }}" class="form-control me-2 w-50">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <!-- Results -->
+    {% if products %}
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+
+                            {% if product.image %}
+                                <a href="{% url 'viewpro' product.id %}"><img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"></a>
+
+                            {% else %}
+                                <img src="{% static 'images/placeholder.jpg' %}" class="card-img-top" alt="No image available">
+                            {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text"><strong>Price:</strong> ${{ product.price }}</p>
+                            <p class="card-text"><strong>In Stock:</strong> {{ product.stock }}</p>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-top-0 d-flex justify-content-around">
+                            <a href="{% url 'addcart' product.id %}" class="btn btn-sm btn-success">Add to Cart</a>
+                            <a href="{% url 'add_to_wish' product.id %}" class="btn btn-sm btn-outline-danger">Wishlist</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        {% if query %}
+            <p>No products found for '<strong>{{ query }}</strong>'</p>
+        {% else %}
+            <p>Enter a search term above to find products.</p>
+        {% endif %}
+    {% endif %}
+
+</div>
+{% endblock %}

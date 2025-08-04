@@ -1,0 +1,19 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h1>{{ category.name }}</h1>
+  <ul>
+    {% for product in products %}
+      <li>{{ product.name }}</li>
+    {% empty %}
+      <li>No products found in this category.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
+
+
+
+
+
+

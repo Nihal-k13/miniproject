@@ -1,0 +1,28 @@
+{% extends 'registration/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="card shadow border-0 mt-3 my-5" style="max-width: 2000px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{ products.image.url }}" class="img-fluid rounded-start" alt=" ">
+
+    </div>
+    <div class="col-md-8">
+    <center>
+
+      <div class="card-body">
+        <h3 class="card-title fs-1 mt-3">{{ products.name }}</h3><br><br>
+        <p class="card-text">{{ products.description}}</p>
+        <p class="card-text">price:{{ products.price }}</p>
+        <p class="card-text">stock:{{ products.stock }}</p>
+        <br><br>
+        <a href="{% url 'addcart' products.id %}" class="btn btn-sm btn-dark">BUY NOW</a>
+        <a href="{% url 'add_to_wish' products.id %}" class="btn btn-sm btn-danger">WISHLIST</a>
+      </div>
+    </center>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
